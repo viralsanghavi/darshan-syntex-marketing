@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /*
+   * Brand palette — sea green and grey.
+   * Neutrals are held at near-zero chroma on hue 210 so they read as true grey;
+   * the sea green is the only saturated colour in the system. No warm/earth tones.
+   *
+   * Accent contrast (verified, WCAG 2.1):
+   *   sea on white label ....... 6.01:1  (AA, CTA text)
+   *   sea on porcelain ......... 5.89:1  (AA, focus ring needs 3:1)
+   *   sea-light on ink ......... 8.84:1  (AA, accent text on the dark band)
+   */
+  --brand-sea: oklch(0.478 0.093 168);
+  --brand-sea-deep: oklch(0.378 0.07 170);
+  /* Lifted tint for accent text sitting on --brand-ink; the base sea is far too
+     dark there (2.9:1). Use `text-sea-light`, never `text-accent`, on ink. */
+  --brand-sea-light: oklch(0.76 0.095 168);
+  --brand-ink: oklch(0.196 0.012 200);
+
+  --background: oklch(0.978 0.0015 210);
+  --foreground: oklch(0.196 0.012 200);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.196 0.012 200);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.196 0.012 200);
+  --primary: oklch(0.196 0.012 200);
+  --primary-foreground: oklch(0.978 0.0015 210);
+  --secondary: oklch(0.945 0.003 210);
+  --secondary-foreground: oklch(0.196 0.012 200);
+  --muted: oklch(0.945 0.003 210);
+  --muted-foreground: oklch(0.482 0.008 210);
+  --accent: oklch(0.478 0.093 168);
+  --accent-foreground: oklch(0.985 0.002 210);
+  /* Errors stay red — the one place warm colour is allowed, so a failure never
+     reads as brand chrome. */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.896 0.004 210);
+  --input: oklch(0.896 0.004 210);
+  --ring: oklch(0.478 0.093 168);
+  --chart-1: oklch(0.478 0.093 168);
+  --chart-2: oklch(0.64 0.085 175);
+  --chart-3: oklch(0.32 0.02 200);
+  --chart-4: oklch(0.76 0.095 168);
+  --chart-5: oklch(0.55 0.012 210);
+  --radius: 0.25rem;
+  --sidebar: oklch(0.978 0.0015 210);
+  --sidebar-foreground: oklch(0.196 0.012 200);
+  --sidebar-primary: oklch(0.478 0.093 168);
+  --sidebar-primary-foreground: oklch(0.985 0.002 210);
+  --sidebar-accent: oklch(0.945 0.003 210);
+  --sidebar-accent-foreground: oklch(0.196 0.012 200);
+  --sidebar-border: oklch(0.896 0.004 210);
+  --sidebar-ring: oklch(0.478 0.093 168);
+}
+
+.dark {
+  --brand-sea: oklch(0.64 0.11 168);
+  --brand-sea-deep: oklch(0.52 0.098 170);
+  --brand-sea-light: oklch(0.82 0.09 168);
+  --brand-ink: oklch(0.145 0.01 200);
+
+  --background: oklch(0.155 0.01 200);
+  --foreground: oklch(0.965 0.003 210);
+  --card: oklch(0.198 0.012 200);
+  --card-foreground: oklch(0.965 0.003 210);
+  --popover: oklch(0.198 0.012 200);
+  --popover-foreground: oklch(0.965 0.003 210);
+  --primary: oklch(0.965 0.003 210);
+  --primary-foreground: oklch(0.155 0.01 200);
+  --secondary: oklch(0.235 0.012 200);
+  --secondary-foreground: oklch(0.965 0.003 210);
+  --muted: oklch(0.235 0.012 200);
+  --muted-foreground: oklch(0.705 0.01 200);
+  --accent: oklch(0.64 0.11 168);
+  /* Ink, not white. The dark-theme sea is light enough that a white label only
+     reaches 3.05:1 — ink gives 5.71:1. */
+  --accent-foreground: oklch(0.196 0.012 200);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.275 0.012 200);
+  --input: oklch(0.275 0.012 200);
+  --ring: oklch(0.64 0.11 168);
+  --chart-1: oklch(0.64 0.11 168);
+  --chart-2: oklch(0.75 0.08 175);
+  --chart-3: oklch(0.75 0.02 200);
+  --chart-4: oklch(0.52 0.098 170);
+  --chart-5: oklch(0.55 0.012 210);
+  --sidebar: oklch(0.155 0.01 200);
+  --sidebar-foreground: oklch(0.965 0.003 210);
+  --sidebar-primary: oklch(0.64 0.11 168);
+  --sidebar-primary-foreground: oklch(0.196 0.012 200);
+  --sidebar-accent: oklch(0.235 0.012 200);
+  --sidebar-accent-foreground: oklch(0.965 0.003 210);
+  --sidebar-border: oklch(0.275 0.012 200);
+  --sidebar-ring: oklch(0.64 0.11 168);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter Fallback', sans-serif;
+  --font-serif: var(--font-fraunces), 'Fraunces Fallback', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sea: var(--brand-sea);
+  --color-sea-deep: var(--brand-sea-deep);
+  --color-sea-light: var(--brand-sea-light);
+  --color-ink: var(--brand-ink);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Scroll-reveal primitive used by <Reveal>. Opt out under reduced motion. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .text-shadow-none {
+    text-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
